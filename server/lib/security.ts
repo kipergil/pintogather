@@ -24,7 +24,9 @@ function clerkFrontendApiHost(): string | null {
  * X-Frame-Options, etc.) plus a Content-Security-Policy tuned to the third
  * parties this app actually loads client-side: Clerk (auth), the Google
  * Maps JS API, Google Fonts, unpkg (Leaflet's CSS, used by the
- * lightweight map preview), and Umami (page-view analytics). Stripe
+ * lightweight map preview), Umami (page-view analytics) and the shared
+ * feedback widget (github.io for the script, this app's own Directus host
+ * for the feedback it posts). Stripe
  * Checkout/Billing Portal are plain redirects (no Stripe.js embedded), so
  * no stripe.com entries are needed.
  *
@@ -49,7 +51,7 @@ export function securityHeaders() {
     contentSecurityPolicy: !isProduction ? false : {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "https://maps.googleapis.com", "https://replit.com", "https://cloud.umami.is", ...(clerkHost ? [`https://${clerkHost}`] : [])],
+        scriptSrc: ["'self'", "https://maps.googleapis.com", "https://replit.com", "https://cloud.umami.is", "https://kipergil.github.io", ...(clerkHost ? [`https://${clerkHost}`] : [])],
         // 'unsafe-inline' is required here: Tailwind/shadcn components and
         // this app's own chart component (client/src/components/ui/chart.tsx)
         // inject inline <style> tags; Google Maps does the same internally.
@@ -65,9 +67,18 @@ export function securityHeaders() {
           "https://*.ggpht.com",
           "https://img.clerk.com",
         ],
-        // Umami needs both: script-src to load script.js, connect-src for
-        // the beacon it posts each page view to.
-        connectSrc: ["'self'", "https://maps.googleapis.com", "https://cloud.umami.is", ...(clerkHost ? [`https://${clerkHost}`] : [])],
+        // Umami and the feedback widget each need both: script-src to load
+        // the script, connect-src for what it sends back. The feedback
+        // widget POSTs to this app's own Directus — the one place in the
+        // app where the browser talks to Directus directly, rather than
+        // through the API (see server/lib/directus.ts).
+        connectSrc: [
+          "'self'",
+          "https://maps.googleapis.com",
+          "https://cloud.umami.is",
+          "https://directus-kips-u25134.vm.elestio.app",
+          ...(clerkHost ? [`https://${clerkHost}`] : []),
+        ],
         frameSrc: ["'self'", ...(clerkHost ? [`https://${clerkHost}`] : [])],
         workerSrc: ["'self'", "blob:"],
         objectSrc: ["'none'"],
