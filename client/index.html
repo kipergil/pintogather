@@ -45,6 +45,15 @@
          https://cloud.umami.is in the CSP's script-src/connect-src — see
          server/lib/security.ts, which serves /map/* and /p/*. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="faf1d8cd-6639-4480-9e2d-476b8a1acaf7" data-domains="www.pingather.com,pingather.com"></script>
+
+    <!-- Shared feedback widget, loaded from its own origin — not vendored
+         here. data-position="left" because the button defaults to the
+         bottom-right corner, where the Google Maps zoom controls already
+         sit (simple-google-map.tsx sets zoomControl: true and leaves the
+         default placement); bottom-left is empty on every page. Needs
+         https://kipergil.github.io in script-src and the Directus host in
+         connect-src — see server/lib/security.ts. -->
+    <script defer src="https://kipergil.github.io/feedback/feedback.js?v=1" data-endpoint="https://directus-kips-u25134.vm.elestio.app" data-app="PinGather" data-position="left"></script>
   </head>
   <body>
     <div id="root"></div>
