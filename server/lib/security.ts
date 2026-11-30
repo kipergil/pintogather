@@ -23,9 +23,16 @@ function clerkFrontendApiHost(): string | null {
  * Baseline security headers (helmet defaults: X-Content-Type-Options,
  * X-Frame-Options, etc.) plus a Content-Security-Policy tuned to the third
  * parties this app actually loads client-side: Clerk (auth), the Google
- * Maps JS API, Google Fonts, and unpkg (Leaflet's CSS, used by the
- * lightweight map preview). Stripe Checkout/Billing Portal are plain
- * redirects (no Stripe.js embedded), so no stripe.com entries are needed.
+ * Maps JS API, Google Fonts, unpkg (Leaflet's CSS, used by the
+ * lightweight map preview), and Umami (page-view analytics). Stripe
+ * Checkout/Billing Portal are plain redirects (no Stripe.js embedded), so
+ * no stripe.com entries are needed.
+ *
+ * Worth knowing which pages this reaches: on Vercel only /map/:shareUrl,
+ * /p/:shareUrl and the /api routes are served by this Express app (see
+ * vercel.json's rewrites) — everything else is static HTML off the CDN,
+ * with no CSP at all. So a missing entry here doesn't break the home page,
+ * it breaks the collection pages only.
  */
 export function securityHeaders() {
   const clerkHost = clerkFrontendApiHost();
@@ -42,7 +49,7 @@ export function securityHeaders() {
     contentSecurityPolicy: !isProduction ? false : {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "https://maps.googleapis.com", "https://replit.com", ...(clerkHost ? [`https://${clerkHost}`] : [])],
+        scriptSrc: ["'self'", "https://maps.googleapis.com", "https://replit.com", "https://cloud.umami.is", ...(clerkHost ? [`https://${clerkHost}`] : [])],
         // 'unsafe-inline' is required here: Tailwind/shadcn components and
         // this app's own chart component (client/src/components/ui/chart.tsx)
         // inject inline <style> tags; Google Maps does the same internally.
@@ -58,7 +65,9 @@ export function securityHeaders() {
           "https://*.ggpht.com",
           "https://img.clerk.com",
         ],
-        connectSrc: ["'self'", "https://maps.googleapis.com", ...(clerkHost ? [`https://${clerkHost}`] : [])],
+        // Umami needs both: script-src to load script.js, connect-src for
+        // the beacon it posts each page view to.
+        connectSrc: ["'self'", "https://maps.googleapis.com", "https://cloud.umami.is", ...(clerkHost ? [`https://${clerkHost}`] : [])],
         frameSrc: ["'self'", ...(clerkHost ? [`https://${clerkHost}`] : [])],
         workerSrc: ["'self'", "blob:"],
         objectSrc: ["'none'"],
