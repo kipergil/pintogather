@@ -38,6 +38,13 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Umami: page views only, no cookies and nothing to configure at
+         runtime. data-domains keeps preview deployments and localhost out of
+         the stats, so only the live site reports. Also needs
+         https://cloud.umami.is in the CSP's script-src/connect-src — see
+         server/lib/security.ts, which serves /map/* and /p/*. -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="faf1d8cd-6639-4480-9e2d-476b8a1acaf7" data-domains="www.pingather.com,pingather.com"></script>
   </head>
   <body>
     <div id="root"></div>
