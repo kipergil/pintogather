@@ -74,7 +74,7 @@ const clusterRenderer = {
  * From `sm` up they revert to their natural size.
  */
 const TOOLBAR_BUTTON =
-  'flex-1 sm:flex-none min-w-0 px-1 sm:px-3 gap-1 sm:gap-2 text-[11px] sm:text-sm ' +
+  'flex-1 sm:flex-none min-w-0 px-1 sm:px-3 gap-1 sm:gap-2 text-xs sm:text-sm ' +
   // The button base sets `gap-2` and `[&_svg]:size-4`; the latter outranks a
   // plain size class on the icon itself, so shrinking it has to be done the
   // same way. Between them they were eating ~36px of a ~95px button.
@@ -886,7 +886,7 @@ export function SimpleGoogleMap({ mapCollection, readOnly = false, focusRequest,
         </div>
       )}
 
-      <div ref={fullscreenContainerRef} className={isFullscreen ? 'h-screen bg-background' : ''}>
+      <div ref={fullscreenContainerRef} className={isFullscreen ? 'h-dvh bg-background' : ''}>
         <Card className={isFullscreen ? 'h-full rounded-none border-0' : undefined}>
           <div className={isFullscreen ? 'relative h-full' : 'relative'}>
             <div

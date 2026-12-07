@@ -40,54 +40,56 @@
 }
 
 :root {
-  --background: hsl(210, 40%, 98.5%);
-  --foreground: hsl(222, 47%, 11%);
-  --muted: hsl(210, 40%, 95%);
-  --muted-foreground: hsl(215, 16%, 47%);
-  --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(222, 47%, 11%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(222, 47%, 11%);
-  --border: hsl(214, 32%, 91%);
-  --input: hsl(214, 32%, 91%);
-  --primary: hsl(221, 83%, 53%);
-  --primary-foreground: hsl(210, 40%, 98%);
-  --secondary: hsl(158, 64%, 32%);
-  --secondary-foreground: hsl(210, 40%, 98%);
-  --accent: hsl(210, 40%, 95%);
-  --accent-foreground: hsl(222, 47%, 11%);
-  --destructive: hsl(0, 72%, 51%);
-  --destructive-foreground: hsl(210, 40%, 98%);
-  --ring: hsl(221, 83%, 53%);
+  --background: 210 40% 98.5%;
+  --foreground: 222 47% 11%;
+  --muted: 210 40% 95%;
+  --muted-foreground: 215 16% 47%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 158 64% 32%;
+  --secondary-foreground: 210 40% 98%;
+  --accent: 210 40% 95%;
+  --accent-foreground: 222 47% 11%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 210 40% 98%;
+  --ring: 221 83% 53%;
   --radius: 0.75rem;
+  /* Base easing: a fast start that settles, rather than the mechanical feel of `ease`. */
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Neutral colors (cool slate scale, used by a handful of legacy utility classes below) */
-  --neutral-50: hsl(210, 40%, 98%);
-  --neutral-100: hsl(210, 40%, 95%);
-  --neutral-600: hsl(215, 19%, 35%);
-  --neutral-900: hsl(222, 47%, 11%);
+  --neutral-50: 210 40% 98%;
+  --neutral-100: 210 40% 95%;
+  --neutral-600: 215 19% 35%;
+  --neutral-900: 222 47% 11%;
 }
 
 .dark {
-  --background: hsl(222, 47%, 8%);
-  --foreground: hsl(210, 40%, 98%);
-  --muted: hsl(217, 33%, 17%);
-  --muted-foreground: hsl(215, 20%, 65%);
-  --popover: hsl(222, 47%, 8%);
-  --popover-foreground: hsl(210, 40%, 98%);
-  --card: hsl(222, 47%, 10%);
-  --card-foreground: hsl(210, 40%, 98%);
-  --border: hsl(217, 33%, 20%);
-  --input: hsl(217, 33%, 20%);
-  --primary: hsl(217, 91%, 60%);
-  --primary-foreground: hsl(222, 47%, 11%);
-  --secondary: hsl(158, 55%, 42%);
-  --secondary-foreground: hsl(210, 40%, 98%);
-  --accent: hsl(217, 33%, 17%);
-  --accent-foreground: hsl(210, 40%, 98%);
-  --destructive: hsl(0, 63%, 31%);
-  --destructive-foreground: hsl(210, 40%, 98%);
-  --ring: hsl(217, 91%, 60%);
+  --background: 222 47% 8%;
+  --foreground: 210 40% 98%;
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 65%;
+  --popover: 222 47% 8%;
+  --popover-foreground: 210 40% 98%;
+  --card: 222 47% 10%;
+  --card-foreground: 210 40% 98%;
+  --border: 217 33% 20%;
+  --input: 217 33% 20%;
+  --primary: 217 91% 60%;
+  --primary-foreground: 222 47% 11%;
+  --secondary: 158 55% 42%;
+  --secondary-foreground: 210 40% 98%;
+  --accent: 217 33% 17%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 63% 31%;
+  --destructive-foreground: 210 40% 98%;
+  --ring: 217 91% 60%;
   --radius: 0.75rem;
 }
 
@@ -104,11 +106,11 @@
 
 @layer utilities {
   .animate-fade-in {
-    animation: fade-in 0.35s ease-out both;
+    animation: fade-in 0.3s var(--ease-base) both;
   }
 
   .animate-fade-in-up {
-    animation: fade-in-up 0.4s ease-out both;
+    animation: fade-in-up 0.5s var(--ease-base) both;
   }
 }
 
@@ -129,6 +131,27 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/*
+ * Reduced motion: movement goes, feedback stays. Zeroing every duration is
+ * the usual blanket fix, but it also kills hover and focus transitions,
+ * which are information rather than decoration. So transforms collapse to
+ * nothing and opacity still fades, briefly.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up {
+    animation-name: fade-in;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.15s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -257,43 +280,43 @@
 
 /* Neutral colors for Tailwind */
 .bg-neutral-50 {
-  background-color: var(--neutral-50);
+  background-color: hsl(var(--neutral-50));
 }
 
 .bg-neutral-100 {
-  background-color: var(--neutral-100);
+  background-color: hsl(var(--neutral-100));
 }
 
 .text-neutral-600 {
-  color: var(--neutral-600);
+  color: hsl(var(--neutral-600));
 }
 
 .text-neutral-900 {
-  color: var(--neutral-900);
+  color: hsl(var(--neutral-900));
 }
 
 .hover\:text-primary:hover {
-  color: var(--primary);
+  color: hsl(var(--primary));
 }
 
 .text-primary {
-  color: var(--primary);
+  color: hsl(var(--primary));
 }
 
 .bg-primary {
-  background-color: var(--primary);
+  background-color: hsl(var(--primary));
 }
 
 .text-secondary {
-  color: var(--secondary);
+  color: hsl(var(--secondary));
 }
 
 .bg-secondary {
-  background-color: var(--secondary);
+  background-color: hsl(var(--secondary));
 }
 
 .text-accent {
-  color: var(--accent);
+  color: hsl(var(--accent));
 }
 
 /*

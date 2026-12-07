@@ -123,7 +123,7 @@ export function SharePopover({ mapId, shareUrl, mapName, ownerName, pinCount, is
           onClick={copyLink}
           data-testid="button-share-copy-link"
         >
-          {copied ? <Check className="h-4 w-4 mr-2 text-emerald-600" /> : <Copy className="h-4 w-4 mr-2" />}
+          {copied ? <Check className="h-4 w-4 mr-2 text-green-600" /> : <Copy className="h-4 w-4 mr-2" />}
           {copied ? "Link copied" : "Copy link"}
         </Button>
 
@@ -175,7 +175,7 @@ export function SharePopover({ mapId, shareUrl, mapName, ownerName, pinCount, is
               {pendingPlatform === "facebook" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Facebook className="h-4 w-4" />}
             </Button>
           </div>
-          <p className="text-[11px] text-muted-foreground/80 leading-snug">
+          <p className="text-xs text-muted-foreground/80 leading-snug">
             Generates a card with the map's title and owner, and copies a caption with the link — on mobile this opens your share sheet so you can post directly; on desktop the image downloads for you to attach and paste the caption.
           </p>
         </div>

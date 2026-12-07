@@ -58,7 +58,7 @@ export function LikeButton({ mapId, liked, likeCount, invalidateKeys = [], class
       onClick={handleClick}
       disabled={mutation.isPending}
       className={`inline-flex items-center gap-1.5 text-sm transition-colors ${
-        display.liked ? "text-rose-600" : "text-muted-foreground hover:text-rose-600"
+        display.liked ? "text-red-600" : "text-muted-foreground hover:text-red-600"
       } ${className ?? ""}`}
       data-testid={`button-like-map-${mapId}`}
     >

@@ -114,7 +114,7 @@ export default function AdminPage() {
   const getUserGroupColor = (userGroup: string) => {
     switch (userGroup) {
       case 'premium':
-        return 'bg-purple-100 text-purple-800 border-purple-200';
+        return 'bg-amber-100 text-amber-800 border-amber-200';
       case 'basic':
         return 'bg-blue-100 text-blue-800 border-blue-200';
       case 'freemium':
@@ -190,7 +190,7 @@ export default function AdminPage() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Premium Users</CardTitle>
-              <Badge className="bg-purple-100 text-purple-800">Premium</Badge>
+              <Badge className="bg-amber-100 text-amber-800">Premium</Badge>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">

@@ -81,7 +81,7 @@ export function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md z-[9999]">
+      <DialogContent className="max-w-md z-modal">
         <DialogHeader>
           <DialogTitle className="flex items-center">
             <User className="h-5 w-5 mr-2" />
