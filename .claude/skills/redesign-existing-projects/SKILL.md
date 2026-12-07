@@ -27,7 +27,7 @@ To adapt this skill to a different design system, edit only the Design Values se
 
 ## Typography
 
-- **Browser default fonts, or Inter / Roboto / Arial / Open Sans / Helvetica.** Replace with an approved font from the Design Values section.
+- **A typeface outside the approved list.** Browser defaults, or anything the Design Values section rules out. Replace with an approved font from that section.
 - **Two typefaces on one site.** Consolidate to one, unless the project brief explicitly calls for a pair.
 - **Italic type anywhere.** Remove it. Use weight, size, or color for emphasis instead.
 - **Ultra bold weights (800, 900, black).** Cap at semibold or bold.
@@ -129,7 +129,7 @@ To adapt this skill to a different design system, edit only the Design Values se
 
 ## Iconography and imagery
 
-- **Lucide, Feather, Material Icons, or Material Symbols.** These are the default AI choices. Replace with an approved set from the Design Values section.
+- **An icon set outside the approved list.** Replace with an approved set from the Design Values section. Swapping icon library is a dependency migration, so confirm it before starting.
 - **Rocketship for "Launch", shield for "Security".** Replace cliche metaphors with bolt, fingerprint, spark, vault.
 - **Inconsistent stroke widths.** Standardize every icon to one stroke weight.
 - **Missing favicon.** Always ship a branded one.
@@ -191,21 +191,50 @@ Maximum visual impact, minimum risk, in this order:
 
 # Design values
 
-The single source of truth for this skill. Edit this section to adapt it to your own design system.
+The single source of truth for this skill. **Re-pointed at PinGather's own
+design system** — these are the values this codebase actually uses, so the
+audit above enforces consistency with it rather than migrating away from it.
+Upstream's values (Geist/Manrope, Phosphor, its own dark palette) are in the
+original at github.com/elayadesign/redesign-skill.
 
-**Fonts:** Geist, Manrope, Geist Mono, Poppins. Never Inter, Roboto, Arial, Open Sans, Helvetica. No italics. No weights above bold.
+**Fonts:** Inter, loaded at 400/500/600/700 from Google Fonts in
+`client/index.html`. No italics. No weights above bold.
 
-**Dark backgrounds:** `#000000` · `#181818` · `#1F1F1F` · `#272727` · `#313131` · `#131209`
+**Theme colours:** HSL channel tokens in `client/src/index.css`, exposed to
+Tailwind as `hsl(var(--token) / <alpha-value>)` in `tailwind.config.ts`.
+Always prefer the token utilities (`bg-card`, `text-muted-foreground`,
+`border-border`) over a raw hex or palette colour, so light and dark both
+follow. Tints like `bg-primary/10` work — keep them working: if a token is
+ever redefined as a complete `hsl(...)` colour, every tint of it silently
+compiles to nothing.
 
-**Hero heading gradient:** dark theme `#FFFFFF` → `#9B9B9B`; light theme `#000000` → `#666666`. Left to right, text only.
+**Accent and semantics:** one accent, `primary` (blue). Green for success,
+red for destructive, amber for attention and anything plan or quota related.
+A social brand's colour is allowed on that brand's own icon and nowhere
+else. Do not introduce emerald, purple, rose, pink or a second accent.
 
-**Spacing:** 0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96px. Main buttons 8px vertical, 12px horizontal.
+**Backgrounds:** flat. `bg-background` for pages, `bg-card` for cards,
+`bg-muted/30` for inset panels. No background gradients at all, avatar fills
+included.
 
-**Radius:** Tailwind values only. Nested shapes under a 32px gap use `inner = outer − gap`, applied only when the result exceeds 2.
+**Spacing:** Tailwind's default scale. No arbitrary values.
 
-**Icons:** Phosphor, Solar, Iconamoon.
+**Radius:** Tailwind values, driven by `--radius` (0.75rem) through the `lg`,
+`md` and `sm` aliases. Nested shapes under a 32px gap use
+`inner = outer − gap`, applied only when the result exceeds 2.
 
-**Motion:** base curve `ease-[cubic-bezier(0.22,1,0.36,1)]`, `duration-500` for movement, `duration-300` for color and opacity. Scroll reveals 600 to 800ms via `IntersectionObserver`. Respect `prefers-reduced-motion`.
+**Icons:** lucide-react, already a dependency and used in nearly every
+component. One stroke weight.
+
+**Motion:** base curve `cubic-bezier(0.22, 1, 0.36, 1)`, available as
+`--ease-base` in CSS and as the default for every `transition-*` utility.
+Default duration 300ms, movement 500ms, nothing under 200ms. Scroll reveals
+go through `client/src/components/reveal.tsx`, which wraps Framer Motion's
+`whileInView` — never a scroll listener. `prefers-reduced-motion` is handled
+globally in `index.css`: movement goes, a short fade stays.
+
+**Z-index:** the named scale in `tailwind.config.ts` — `z-modal` (60) above
+the dialog overlay (50), `z-toast` (70) above modals. Never a raw `z-[9999]`.
 
 **Type scale:** Tailwind default.
 

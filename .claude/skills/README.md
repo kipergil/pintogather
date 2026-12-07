@@ -8,6 +8,8 @@ One skill comes from elsewhere and is **not** part of that set:
 |---|---|---|
 | `redesign-existing-projects` | [elayadesign/redesign-skill](https://github.com/elayadesign/redesign-skill) @ `7df13f6` (2026-10-26) | MIT — see the `LICENSE` inside the skill's own directory |
 
+**Locally modified.** That skill's Design Values section has been re-pointed at PinGather's own design system (Inter, lucide-react, this app's tokens, motion and z-index scale) — which is what its own instructions say to do to adapt it. Two audit bullets that named Inter and Lucide directly now defer to Design Values instead, so the audit doesn't contradict them. Re-vendoring from upstream would undo both.
+
 Claude Code auto-discovers these as project skills, so anyone working on this repo with Claude Code gets them automatically — no per-user install needed.
 
 ## Structure
