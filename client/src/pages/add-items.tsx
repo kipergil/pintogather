@@ -1027,7 +1027,7 @@ export default function AddItems({ params }: AddItemsProps) {
               ) : (
                 <span>
                   <span className="font-medium text-foreground">{items.length}</span> {noun.many} ·{" "}
-                  <span className="font-medium text-emerald-600">{readyCount} ready</span>
+                  <span className="font-medium text-green-600">{readyCount} ready</span>
                   {failedCount > 0 && (
                     <>
                       {" "}
@@ -1142,7 +1142,7 @@ export default function AddItems({ params }: AddItemsProps) {
                           )}
                           <div className="flex items-start gap-2">
                             {item.matches.length === 1 && (
-                              <Check className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
+                              <Check className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
                             )}
                             {item.matches.length > 1 ? (
                               <Select

@@ -696,7 +696,7 @@ export function PinTable({
                 {(pin.editorialSummary || pin.note) && (
                   <div className="space-y-2">
                     {pin.editorialSummary && (
-                      <p className="text-xs text-muted-foreground italic">{pin.editorialSummary}</p>
+                      <p className="text-xs text-muted-foreground">{pin.editorialSummary}</p>
                     )}
                     {pin.note && <NoteContent label={resolvedNoteLabel} note={pin.note} />}
                   </div>
@@ -714,7 +714,7 @@ export function PinTable({
                         <Button
                           variant="outline"
                           size="sm"
-                          className="h-8 px-2.5 text-xs border-emerald-300 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800"
+                          className="h-8 px-2.5 text-xs border-green-300 text-green-700 hover:bg-green-50 hover:text-green-800"
                           onClick={() => approvePinMutation.mutate(pin.id)}
                           disabled={approvePinMutation.isPending}
                           data-testid={`button-approve-pin-${pin.id}`}

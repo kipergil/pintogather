@@ -50,6 +50,7 @@ import { isUpgradeableError, upgradeToastAction } from "@/lib/upgradeToast";
 import { useCreateFolder, useDeleteFolder, useFolders, useUpdateFolder } from "@/hooks/useFolders";
 import { FolderBrowser } from "@/components/folder-browser";
 import { SupportBox } from "@/components/support-box";
+import { Reveal } from "@/components/reveal";
 import type { Folder } from "@shared/schema";
 
 export default function Home() {
@@ -244,7 +245,9 @@ export default function Home() {
 
         {/* Last thing on the page, after the use cases have made the case —
             shown to signed-in and signed-out visitors alike. */}
-        <SupportBox className="mb-4" />
+        <Reveal>
+          <SupportBox className="mb-4" />
+        </Reveal>
       </main>
 
       {/* Delete Map Modal */}
@@ -385,7 +388,7 @@ function SignedInDashboard({
     <div className="animate-fade-in">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground text-balance">
             {firstName ? `Welcome back, ${firstName}` : "Welcome back"}
           </h1>
           <p className="text-muted-foreground mt-1">Manage your collections and see where your community is gathering.</p>
@@ -786,11 +789,11 @@ function StatTile({ label, value, icon }: { label: string; value: number; icon: 
           fit its content, so break-words never engages without a bounded box. */}
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-1 sm:gap-2 text-muted-foreground mb-1.5">
         <span className="shrink-0">{icon}</span>
-        <span className="w-full min-w-0 text-[10px] sm:text-xs font-medium uppercase tracking-normal sm:tracking-wide leading-tight text-balance break-words">
+        <span className="w-full min-w-0 text-xs font-medium uppercase tracking-normal sm:tracking-wide leading-tight text-balance break-words">
           {label}
         </span>
       </div>
-      <div className="text-2xl sm:text-3xl font-bold text-foreground">{value}</div>
+      <div className="text-2xl sm:text-3xl font-bold text-foreground tabular-nums">{value}</div>
     </div>
   );
 }
@@ -826,7 +829,7 @@ function AnonymousLanding() {
           <Sparkles className="h-3.5 w-3.5 text-primary" />
           Shared collections, made simple
         </div>
-        <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-foreground mb-5 max-w-3xl mx-auto">
+        <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-foreground mb-5 max-w-3xl mx-auto text-balance">
           Gather what matters, together.
         </h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
@@ -954,21 +957,35 @@ const USE_CASES = [
   },
 ];
 
+/** Column spans for the zig-zag, one per USE_CASES entry. */
+const USE_CASE_SPANS = [
+  "lg:col-span-4",
+  "lg:col-span-2",
+  "lg:col-span-2",
+  "lg:col-span-4",
+  "lg:col-span-3",
+  "lg:col-span-3",
+];
+
 function UseCasesSection({ showCta }: { showCta: boolean }) {
   return (
     <div className="mt-16 mb-8">
       <div className="text-center mb-10">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-3">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-3 text-balance">
           Built for every kind of community
         </h2>
-        <p className="text-muted-foreground max-w-2xl mx-auto">
+        <p className="text-muted-foreground max-w-2xl mx-auto text-pretty">
           Some gather places. Some gather links worth reading. Some gather everything they'd recommend.
         </p>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
-        {USE_CASES.map(({ icon: Icon, title, description }) => (
-          <Card key={title} className="border-border hover:shadow-md transition-shadow">
+      {/* Not three equal columns. Six cards in a 4-2 / 2-4 / 3-3 zig-zag on
+          a six-column grid: the same content, with a rhythm to it, and it
+          collapses to one card per row on a phone like any other grid. */}
+      <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-5 max-w-6xl mx-auto">
+        {USE_CASES.map(({ icon: Icon, title, description }, i) => (
+          <Reveal key={title} delay={(i % 2) * 0.06} className={USE_CASE_SPANS[i]}>
+          <Card className="h-full border-border hover:shadow-md transition-shadow">
             <CardContent className="p-6">
               <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
                 <Icon className="w-5 h-5" />
@@ -977,6 +994,7 @@ function UseCasesSection({ showCta }: { showCta: boolean }) {
               <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
             </CardContent>
           </Card>
+          </Reveal>
         ))}
       </div>
 

@@ -113,7 +113,7 @@ export function ActivityFeed() {
       case 'map_created':
         return <TrendingUp className="h-4 w-4 text-green-600" />;
       case 'collaboration':
-        return <Users className="h-4 w-4 text-purple-600" />;
+        return <Users className="h-4 w-4 text-blue-600" />;
       default:
         return <Clock className="h-4 w-4 text-gray-600" />;
     }
@@ -155,7 +155,7 @@ export function ActivityFeed() {
       case 'map_created':
         return 'bg-green-100 text-green-800';
       case 'collaboration':
-        return 'bg-purple-100 text-purple-800';
+        return 'bg-blue-100 text-blue-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -186,7 +186,7 @@ export function ActivityFeed() {
             }}
           >
             <Avatar className="h-8 w-8 flex-shrink-0">
-              <AvatarFallback className="text-xs bg-gradient-to-br from-blue-500 to-purple-600 text-white">
+              <AvatarFallback className="text-xs bg-primary text-primary-foreground">
                 {getInitials(activity.userName)}
               </AvatarFallback>
             </Avatar>

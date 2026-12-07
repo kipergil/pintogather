@@ -82,7 +82,7 @@ export function RouteView({ shareUrl, pins, isOwner }: RouteViewProps) {
   };
 
   if (orderedPins.length === 0) {
-    return <p className="text-sm text-muted-foreground/50 italic">No pins to route yet.</p>;
+    return <p className="text-sm text-muted-foreground/50">No pins to route yet.</p>;
   }
 
   return (

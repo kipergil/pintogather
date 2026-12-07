@@ -30,7 +30,7 @@ function FeedCard({ map }: { map: FeedMapItem }) {
           >
             <Avatar className="h-6 w-6 border border-border">
               {map.ownerAvatarUrl && <AvatarImage src={map.ownerAvatarUrl} alt={map.ownerName ?? ""} />}
-              <AvatarFallback className="bg-primary/10 text-primary text-[10px] font-semibold">
+              <AvatarFallback className="bg-primary/10 text-primary text-[10px] font-semibold" /* off-scale on purpose: initials inside an h-6 avatar */>
                 {getInitials(map.ownerName || "?")}
               </AvatarFallback>
             </Avatar>
@@ -54,7 +54,7 @@ function FeedCard({ map }: { map: FeedMapItem }) {
               {map.description ? (
                 <p className="text-sm text-muted-foreground line-clamp-2 mt-0.5">{map.description}</p>
               ) : (
-                <p className="text-sm text-muted-foreground/60 italic mt-0.5">No description</p>
+                <p className="text-sm text-muted-foreground/60 mt-0.5">No description</p>
               )}
             </div>
           </div>

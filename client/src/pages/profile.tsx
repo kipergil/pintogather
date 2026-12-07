@@ -262,7 +262,7 @@ export default function Profile() {
                   />
                   <div className="absolute right-3 top-1/2 -translate-y-1/2">
                     {usernameStatus === "checking" && <Loader2 className="h-4 w-4 animate-spin text-gray-400" />}
-                    {usernameStatus === "available" && <Check className="h-4 w-4 text-emerald-600" />}
+                    {usernameStatus === "available" && <Check className="h-4 w-4 text-green-600" />}
                     {(usernameStatus === "taken" || usernameStatus === "invalid") && (
                       <X className="h-4 w-4 text-destructive" />
                     )}

@@ -35,7 +35,7 @@ export function SupportBox({
 
   return (
     <section
-      className={`relative overflow-hidden rounded-2xl border border-amber-300 bg-gradient-to-br from-amber-50 to-orange-50 p-6 sm:p-8 dark:border-amber-500/40 dark:from-amber-950/40 dark:to-transparent ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-amber-300 bg-amber-50 p-6 sm:p-8 dark:border-amber-500/40 dark:bg-amber-950/30 ${className}`}
       data-testid="support-box"
     >
       {/* Decorative, and behind the content: aria-hidden so a screen reader

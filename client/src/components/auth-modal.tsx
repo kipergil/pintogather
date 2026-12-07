@@ -19,7 +19,7 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md z-[9999]">
+      <DialogContent className="max-w-md z-modal">
         <DialogHeader>
           <DialogTitle>Welcome to {APP_NAME}</DialogTitle>
         </DialogHeader>

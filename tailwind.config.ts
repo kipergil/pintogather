@@ -62,6 +62,24 @@ export default {
           ring: "hsl(var(--sidebar-ring) / <alpha-value>)",
         },
       },
+      zIndex: {
+        // Named so the next person doesn't have to outbid 9999. Modals sit
+        // above the dialog overlay (z-50); toasts sit above modals, because
+        // a confirmation rendered behind the dialog that triggered it is a
+        // confirmation nobody sees.
+        modal: "60",
+        toast: "70",
+      },
+      transitionTimingFunction: {
+        // Default for every `transition-*` utility: `ease` is the mechanical
+        // one. Set here rather than per component so the 42 files that
+        // already transition inherit it.
+        DEFAULT: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
+      transitionDuration: {
+        // Tailwind's own default is 150ms, which reads as a flicker.
+        DEFAULT: "300ms",
+      },
       keyframes: {
         "accordion-down": {
           from: {

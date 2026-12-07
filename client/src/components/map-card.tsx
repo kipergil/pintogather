@@ -128,7 +128,7 @@ export function MapCard({
       {map.description ? (
         <p className="text-sm text-muted-foreground mb-3 line-clamp-2">{map.description}</p>
       ) : (
-        <p className="text-sm text-muted-foreground/60 mb-3 italic">No description</p>
+        <p className="text-sm text-muted-foreground/60 mb-3">No description</p>
       )}
 
       <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4 mt-auto pt-1">

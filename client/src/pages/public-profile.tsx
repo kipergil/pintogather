@@ -170,7 +170,7 @@ export default function PublicProfilePage({ params }: PublicProfileProps) {
                     {map.description ? (
                       <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{map.description}</p>
                     ) : (
-                      <p className="text-sm text-muted-foreground/60 italic mb-3">No description</p>
+                      <p className="text-sm text-muted-foreground/60 mb-3">No description</p>
                     )}
                     <div className="mt-auto pt-1 flex items-center justify-between">
                       <span className="text-xs text-muted-foreground inline-flex items-center gap-1">
