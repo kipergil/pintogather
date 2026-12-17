@@ -22,7 +22,7 @@ import { setupAuth, isAuthenticated, getCurrentUser } from "./clerkAuth.js";
 import { getUserByUsername, searchUsers, getAllPublicUsernames } from "./services/users.js";
 import { USER_GROUP, type ItemType } from "../shared/enums.js";
 import { TIER_LIMITS } from "../shared/limits.js";
-import { stripe, STRIPE_PRICE_IDS } from "./lib/stripe.js";
+import { stripe, STRIPE_PRICE_IDS, STRIPE_PORTAL_CONFIGURATION_ID } from "./lib/stripe.js";
 import { resolveStripeCustomerId } from "./lib/stripe-customer.js";
 import { checkAndIncrementAiUsage, getAiUsageToday } from "./services/aiUsage.js";
 import { sensitiveWriteRateLimiter } from "./lib/security.js";
@@ -523,6 +523,7 @@ export async function registerRoutes(app: Express): Promise<void> {
       const session = await stripe.billingPortal.sessions.create({
         customer: customerId,
         return_url: `${baseUrl}/pricing`,
+        ...(STRIPE_PORTAL_CONFIGURATION_ID ? { configuration: STRIPE_PORTAL_CONFIGURATION_ID } : {}),
       });
 
       res.json({ url: session.url });
