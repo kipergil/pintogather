@@ -22,7 +22,8 @@ import { setupAuth, isAuthenticated, getCurrentUser } from "./clerkAuth.js";
 import { getUserByUsername, searchUsers, getAllPublicUsernames } from "./services/users.js";
 import { USER_GROUP, type ItemType } from "../shared/enums.js";
 import { TIER_LIMITS } from "../shared/limits.js";
-import { stripe, STRIPE_PRICE_IDS } from "./lib/stripe.js";
+import { stripe, STRIPE_PRICE_IDS, STRIPE_PORTAL_CONFIGURATION_ID } from "./lib/stripe.js";
+import { resolveStripeCustomerId } from "./lib/stripe-customer.js";
 import { checkAndIncrementAiUsage, getAiUsageToday } from "./services/aiUsage.js";
 import { sensitiveWriteRateLimiter } from "./lib/security.js";
 import { APP_NAME, CURATED_MAPS_SYSTEM_USERNAME } from "./lib/branding.js";
@@ -444,35 +445,34 @@ export async function registerRoutes(app: Express): Promise<void> {
       const user = await getCurrentUser(req);
       if (!user) return res.status(401).json({ message: "Unauthorized" });
 
-      // A user with an active/trialing subscription already has a live Stripe
-      // subscription; starting a fresh Checkout session in that state creates
-      // a SECOND concurrent subscription (double billing) rather than
-      // switching plans. Send them to the billing portal instead, which
-      // handles plan changes and proration against their existing subscription.
-      const hasActiveSubscription =
-        !!user.stripeSubscriptionId &&
-        (user.stripeSubscriptionStatus === "active" || user.stripeSubscriptionStatus === "trialing");
-      if (hasActiveSubscription) {
-        return res.status(400).json({
-          message: "You already have an active plan — use \"Manage billing\" to switch or cancel it.",
-        });
-      }
-
       const { tier } = z.object({ tier: z.enum(["basic", "premium"]) }).parse(req.body);
       const priceId = STRIPE_PRICE_IDS[tier];
       if (!priceId) {
         return res.status(503).json({ message: `Pricing for the ${tier} plan isn't configured yet.` });
       }
 
-      let customerId = user.stripeCustomerId;
-      if (!customerId) {
-        const customer = await stripe.customers.create({
-          email: user.email ?? undefined,
-          name: user.fullName ?? undefined,
-          metadata: { userId: user.id },
+      const { customerId, replacedStaleCustomer } = await resolveStripeCustomerId(stripe, user, (userId, data) =>
+        storage.updateStripeSubscription(userId, data),
+      );
+
+      // A user with an active/trialing subscription already has a live Stripe
+      // subscription; starting a fresh Checkout session in that state creates
+      // a SECOND concurrent subscription (double billing) rather than
+      // switching plans. Send them to the billing portal instead, which
+      // handles plan changes and proration against their existing subscription.
+      //
+      // Checked AFTER resolving the customer: replacing a customer this
+      // Stripe key cannot reach also clears the subscription recorded against
+      // it, and that stale record would otherwise block checkout forever
+      // against a subscription the key can never load.
+      const hasActiveSubscription =
+        !replacedStaleCustomer &&
+        !!user.stripeSubscriptionId &&
+        (user.stripeSubscriptionStatus === "active" || user.stripeSubscriptionStatus === "trialing");
+      if (hasActiveSubscription) {
+        return res.status(400).json({
+          message: "You already have an active plan — use \"Manage billing\" to switch or cancel it.",
         });
-        customerId = customer.id;
-        await storage.updateStripeSubscription(user.id, { stripeCustomerId: customerId });
       }
 
       const baseUrl = `${req.protocol}://${req.get("host")}`;
@@ -511,10 +511,19 @@ export async function registerRoutes(app: Express): Promise<void> {
         return res.status(400).json({ message: "You don't have a billing account yet — subscribe to a plan first." });
       }
 
+      // Resolved rather than used as stored: a customer id created under a
+      // different Stripe key (test vs live) is invisible to the current one,
+      // and Stripe answers with "No such customer", which surfaced here as a
+      // 500 and left the user with no way to reach their billing at all.
+      const { customerId } = await resolveStripeCustomerId(stripe, user, (userId, data) =>
+        storage.updateStripeSubscription(userId, data),
+      );
+
       const baseUrl = `${req.protocol}://${req.get("host")}`;
       const session = await stripe.billingPortal.sessions.create({
-        customer: user.stripeCustomerId,
+        customer: customerId,
         return_url: `${baseUrl}/pricing`,
+        ...(STRIPE_PORTAL_CONFIGURATION_ID ? { configuration: STRIPE_PORTAL_CONFIGURATION_ID } : {}),
       });
 
       res.json({ url: session.url });
