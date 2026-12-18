@@ -25,20 +25,26 @@ export function SiteFooter() {
           </p>
           <SupportLink />
         </div>
-        {pages && pages.length > 0 && (
-          <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            {pages.map((page) => (
-              <Link
-                key={page.slug}
-                href={`/pages/${page.slug}`}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                data-testid={`link-footer-page-${page.slug}`}
-              >
-                {page.title}
-              </Link>
-            ))}
-          </nav>
-        )}
+        <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          {pages?.map((page) => (
+            <Link
+              key={page.slug}
+              href={`/pages/${page.slug}`}
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              data-testid={`link-footer-page-${page.slug}`}
+            >
+              {page.title}
+            </Link>
+          ))}
+          {/* Static page in client/public, shared across sites, so a plain <a> rather than a wouter Link. */}
+          <a
+            href="/terms.html"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            data-testid="link-footer-terms"
+          >
+            Terms &amp; refunds
+          </a>
+        </nav>
       </div>
     </footer>
   );
